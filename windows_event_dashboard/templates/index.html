@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<header id="overview">
+  <h1>Event overview</h1>
+  <span id="status" role="status">Loading…</span>
+</header>
+
+<form id="filters">
+  <label>Search <input type="search" name="q" placeholder="ID, computer, text or IP"></label>
+  <label>Category
+    <select name="category"><option value="">All</option>
+      {% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <label>Severity
+    <select name="severity"><option value="">All</option>
+      {% for s in severities %}<option>{{ s }}</option>{% endfor %}</select></label>
+  <label>From <input type="date" name="start"></label>
+  <label>To <input type="date" name="end"></label>
+  <button type="reset">Clear filters</button>
+</form>
+
+<section class="stats">
+  <div class="total">Total events <b id="total">0</b></div>
+  {% for s in severities %}
+  <div class="{{ s }}">{{ s }} <b data-severity="{{ s }}">0</b></div>
+  {% endfor %}
+</section>
+
+<section id="timeline">
+  <h2>Events per day</h2>
+  <div class="chart"><canvas id="chart"></canvas></div>
+</section>
+
+<section id="events">
+  <h2>Latest events (up to 100)</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Time</th><th>Event ID</th><th>Computer</th>
+        <th>Category</th><th>Severity</th><th>Description</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

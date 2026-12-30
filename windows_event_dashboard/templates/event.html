@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<header><h1>Event {{ event.event_id }}</h1></header>
+<section>
+  <p>{{ event.description }}</p>
+  <dl>
+    {% for key, value in event.items() %}
+    <dt>{{ 'Record number' if key == 'id' else key.replace('_', ' ') | capitalize }}</dt>
+    <dd>{{ value }}</dd>
+    {% endfor %}
+  </dl>
+  <a href="/#events">Back to events</a>
+</section>
+{% endblock %}
